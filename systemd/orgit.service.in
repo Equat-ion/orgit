@@ -1,0 +1,19 @@
+[Unit]
+Description=orgit - Downloads organizer
+Documentation=https://github.com/areeb/orgit
+
+[Service]
+Type=simple
+ExecStart=@ORGIT_BINDIR@/orgit daemon
+Restart=on-failure
+RestartSec=5
+
+# Light hardening that works in unprivileged user instances.
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

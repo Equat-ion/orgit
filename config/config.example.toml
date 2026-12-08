@@ -1,0 +1,30 @@
+# orgit configuration -> ~/.config/orgit/config.toml
+# Every key is optional; the values below are the defaults.
+
+# Directory to organize ("~" is expanded).
+watch_dir = "~/Downloads"
+
+# Only log what would be moved; touch nothing.
+dry_run = false
+
+# A file must be untouched for this long (ms) before it is moved.
+settle_ms = 1500
+
+# Folder for files whose extension matches no category.
+fallback_category = "Other"
+
+# Extensions (case-insensitive, no dot) that are never moved: in-progress downloads.
+ignore_extensions = ["part", "crdownload", "tmp", "temp", "download", "opdownload", "partial"]
+
+# category folder = [extensions]. An entry here replaces the built-in category
+# of the same name; an empty array removes a built-in category. An extension
+# may belong to only one category.
+[categories]
+Documents   = ["pdf", "doc", "docx", "odt", "rtf", "txt", "md", "csv", "xls", "xlsx", "ods", "ppt", "pptx", "odp"]
+Images      = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "tiff"]
+Audio       = ["mp3", "wav", "flac", "ogg", "m4a", "aac"]
+Videos      = ["mp4", "mkv", "mov", "webm", "avi"]
+Archives    = ["zip", "tar", "gz", "bz2", "xz", "zst", "7z", "rar", "tgz"]
+Installers  = ["deb", "rpm", "appimage"]
+Executables = ["exe", "msi"]
+# Books = ["epub", "mobi"]
